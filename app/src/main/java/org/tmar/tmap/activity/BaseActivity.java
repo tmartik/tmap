@@ -210,7 +210,11 @@ public class BaseActivity extends Activity {
         editor.putFloat("Lon", (float) mMapView.getMapCenter().getLongitude());
         editor.putFloat("Zoom", (float) mMapView.getZoomLevelDouble());
         editor.commit();
+    }
 
+    @Override
+    public void onDestroy() {
+        super.onDestroy();
         SharedPreferences preferences = PreferenceManager.getDefaultSharedPreferences(this);
         preferences.unregisterOnSharedPreferenceChangeListener(sharedPreferenceChangeListener);
     }
