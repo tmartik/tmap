@@ -148,11 +148,11 @@ public class BaseActivity extends Activity {
 
         mMyLocation = new LocationOverlay(mMapView);
         Bitmap locationBitmap = BitmapFactory.decodeResource(getResources(), R.drawable.location);
-        mMyLocation.setDirectionArrow(locationBitmap, locationBitmap);
-        mMyLocation.setPersonHotspot(locationBitmap.getWidth() / 2.0F - 0.5F, locationBitmap.getHeight() / 2.0F - 0.5F);    // Calculation based on: https://github.com/osmdroid/osmdroid/pull/1460/files
+        mMyLocation.setPersonIcon(locationBitmap);
+        mMyLocation.setPersonAnchor(0.5F, 1F);
         mMyLocation.setListener(enabled -> {
             mApp.setFollowEnabled(enabled);
-        } );
+        });
 
         // Location indicator
         setupLocationIndicator();
